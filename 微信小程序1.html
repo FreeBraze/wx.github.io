@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>壳牌劲霸 - 重载系列小程序</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 80px;
+        }
+
+        /* 头部导航栏 */
+        .top-nav {
+            background-color: #fff;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-icon {
+            color: #666;
+            font-size: 18px;
+        }
+
+        /* 底部导航栏 */
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0 10px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+            z-index: 100;
+        }
+
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #999;
+            flex: 1;
+            padding: 5px 0;
+        }
+
+        .tab-item.active {
+            color: #F37021;
+            /* 壳牌橙色 */
+        }
+
+        .tab-icon {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .tab-text {
+            font-size: 11px;
+        }
+
+        /* 页面内容 */
+        .page {
+            display: none;
+            padding-bottom: 20px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* 首页样式 - 基于第3张图 */
+        .home-banner {
+            background: linear-gradient(to right, #0033A0, #005EB8);
+            color: white;
+            padding: 20px 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .home-banner h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .banner-subtitle {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: #FFD700;
+        }
+
+        .banner-features {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .feature-tag {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .products-display {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .product-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* 首页功能模块 */
+        .home-modules {
+            padding: 15px;
+        }
+
+        .module-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .module-item {
+            flex: 1;
+            border-radius: 12px;
+            padding: 20px 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .module-item.yellow {
+            background: linear-gradient(135deg, #FFD700, #FFC300);
+            color: #0033A0;
+        }
+
+        .module-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .module-desc {
+            font-size: 12px;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            background-color: white;
+            color: #0033A0;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .white-module {
+            background-color: white;
+            color: #333;
+        }
+
+        .orange-module {
+            background-color: #F37021;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .orange-module .btn {
+            background-color: white;
+            color: #F37021;
+        }
+
+        .tools-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .tool-item {
+            flex: 1;
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .tool-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #0033A0;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 20px;
+        }
+
+        .tool-title {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #0033A0;
+        }
+
+        /* 商城页面样式 - 基于第1张图 */
+        .shop-header {
+            background: linear-gradient(to right, #F37021, #FF8C42);
+            color: white;
+            padding: 20px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .shop-header h1 {
+            font-size: 24px;
+        }
+
+        .shop-illustration {
+            width: 100px;
+            height: 80px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .product-section {
+            padding: 20px 15px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #0033A0;
+            padding-left: 10px;
+            border-left: 4px solid #F37021;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            height: 100px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .product-name {
+            padding: 10px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .product-type {
+            padding: 0 10px 10px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* 购物车按钮 */
+        .cart-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 100px;
+            width: 60px;
+            height: 60px;
+            background-color: #FFD700;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 99;
+            color: #0033A0;
+            font-weight: bold;
+        }
+
+        /* 直播页面 */
+        .live-header {
+            padding: 20px 15px;
+            text-align: center;
+            background: linear-gradient(to right, #0033A0, #005EB8);
+            color: white;
+        }
+
+        .live-header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .live-grid {
+            padding: 20px 15px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .live-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .live-thumbnail {
+            height: 120px;
+            background-color: #333;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .live-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: red;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .live-info {
+            padding: 10px;
+        }
+
+        .live-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .live-host,
+        .live-viewers {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* 课程页面 */
+        .course-header {
+            padding: 20px 15px;
+            text-align: center;
+            background: linear-gradient(to right, #0033A0, #005EB8);
+            color: white;
+        }
+
+        .course-header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .course-list {
+            padding: 20px 15px;
+        }
+
+        .course-item {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            display: flex;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .course-img {
+            width: 100px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        .course-content {
+            flex: 1;
+            padding: 15px;
+        }
+
+        .course-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .course-desc {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* 我的页面 */
+        .my-header {
+            padding: 30px 15px;
+            background: linear-gradient(to right, #0033A0, #005EB8);
+            color: white;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: white;
+            color: #0033A0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 15px;
+        }
+
+        .user-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .user-id {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .my-stats {
+            display: flex;
+            background-color: white;
+            margin: 0 15px;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: -20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-item {
+            flex: 1;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #0033A0;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .my-menu {
+            padding: 20px 15px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: white;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .menu-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background-color: #F0F5FF;
+            color: #0033A0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 18px;
+        }
+
+        .menu-text {
+            flex: 1;
+            font-size: 16px;
+        }
+
+        .menu-arrow {
+            color: #999;
+        }
+
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-icon {
+            width: 100px;
+            height: 100px;
+            background-color: #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            color: #ccc;
+        }
+
+        .empty-text {
+            color: #999;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="top-nav">
+        <div class="nav-title" id="page-title">壳牌重载系列</div>
+        <div class="nav-icons">
+            <i class="fas fa-ellipsis-v nav-icon"></i>
+            <i class="fas fa-camera nav-icon"></i>
+        </div>
+    </div>
+
+    <!-- 首页内容 -->
+    <div class="page active" id="home-page">
+        <div class="home-banner">
+            <h1>Shell HD 全新升级</h1>
+            <div class="banner-subtitle">动力强劲 重载专护</div>
+            <div class="banner-features">
+                <span class="feature-tag">油压稳定</span>
+                <span class="feature-tag">抗磨保护</span>
+                <span class="feature-tag">清洁耐高温</span>
+            </div>
+            <div class="products-display">
+                <div class="product-icon">HD5</div>
+                <div class="product-icon">HD4</div>
+                <div class="product-icon">HD3</div>
+                <div class="product-icon">HD2</div>
+            </div>
+        </div>
+
+        <div class="home-modules">
+            <div class="module-row">
+                <div class="module-item yellow">
+                    <div class="module-title">扫码赢积分</div>
+                    <div class="module-desc">积分好礼享惊喜</div>
+                    <button class="btn">立即参与</button>
+                </div>
+                <div class="module-item yellow">
+                    <div class="module-title">直播入口</div>
+                    <div class="module-desc">精选好物不错过</div>
+                    <button class="btn">立即参与</button>
+                </div>
+            </div>
+
+            <div class="tools-row">
+                <div class="tool-item">
+                    <div class="tool-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <div class="tool-title">维保备忘录</div>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-icon"><i class="fas fa-oil-can"></i></div>
+                    <div class="tool-title">选油助手</div>
+                </div>
+            </div>
+
+            <div class="module-item orange-module">
+                <div class="module-title">换油车专区</div>
+                <div class="module-desc">-移动服务站-</div>
+                <button class="btn">点击进入 <i class="fas fa-headset"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 商城页面 -->
+    <div class="page" id="shop-page">
+        <div class="shop-header">
+            <h1>下单商城</h1>
+            <div class="shop-illustration">
+                <i class="fas fa-users"></i>
+            </div>
+        </div>
+
+        <div class="product-section">
+            <div class="section-title">壳牌劲霸星舰系列发动机油</div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img">K15</div>
+                    <div class="product-name">壳牌劲霸 K15</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">K12</div>
+                    <div class="product-name">壳牌劲霸 K12</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">K10</div>
+                    <div class="product-name">壳牌劲霸 K10</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">K10变形金刚</div>
+                    <div class="product-name">变形金刚限定版</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">K8</div>
+                    <div class="product-name">壳牌劲霸 K8</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">K6</div>
+                    <div class="product-name">壳牌劲霸 K6</div>
+                </div>
+            </div>
+
+            <div class="section-title">壳牌重载发动机油</div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img">HD5</div>
+                    <div class="product-name">壳牌重载 HD5</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">HD4</div>
+                    <div class="product-name">壳牌重载 HD4</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">HD3</div>
+                    <div class="product-name">壳牌重载 HD3</div>
+                </div>
+            </div>
+
+            <div class="section-title">壳牌重载齿轮油</div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img">齿轮油</div>
+                    <div class="product-name">壳牌重载齿轮油</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-btn">
+            <i class="fas fa-shopping-cart"></i>
+            <span style="font-size: 10px;">购物车</span>
+        </div>
+    </div>
+
+    <!-- 直播页面 -->
+    <div class="page" id="live-page">
+        <div class="live-header">
+            <h1>壳牌直播间</h1>
+            <p>专业讲解，精选好物</p>
+        </div>
+
+        <div class="live-grid">
+            <div class="live-card">
+                <div class="live-thumbnail">
+                    直播封面
+                    <div class="live-badge">直播中</div>
+                </div>
+                <div class="live-info">
+                    <div class="live-title">重载发动机保养指南</div>
+                    <div class="live-host">主讲人：王工程师</div>
+                    <div class="live-viewers">1234人观看</div>
+                </div>
+            </div>
+            <div class="live-card">
+                <div class="live-thumbnail">
+                    直播封面
+                </div>
+                <div class="live-info">
+                    <div class="live-title">劲霸系列产品介绍</div>
+                    <div class="live-host">主讲人：李技术员</div>
+                    <div class="live-viewers">856人观看</div>
+                </div>
+            </div>
+            <div class="live-card">
+                <div class="live-thumbnail">
+                    直播封面
+                </div>
+                <div class="live-info">
+                    <div class="live-title">冬季车辆保养技巧</div>
+                    <div class="live-host">主讲人：张师傅</div>
+                    <div class="live-viewers">621人观看</div>
+                </div>
+            </div>
+            <div class="live-card">
+                <div class="live-thumbnail">
+                    直播封面
+                    <div class="live-badge">即将开始</div>
+                </div>
+                <div class="live-info">
+                    <div class="live-title">换油车服务介绍</div>
+                    <div class="live-host">主讲人：刘经理</div>
+                    <div class="live-viewers">预约观看</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 课程页面 -->
+    <div class="page" id="course-page">
+        <div class="course-header">
+            <h1>壳牌课程中心</h1>
+            <p>专业培训，提升技能</p>
+        </div>
+
+        <div class="course-list">
+            <div class="course-item">
+                <div class="course-img">课程</div>
+                <div class="course-content">
+                    <div class="course-title">重载发动机维护基础</div>
+                    <div class="course-desc">学习重型卡车发动机的基本维护知识和常见问题解决方法</div>
+                    <div class="course-meta">
+                        <span>12课时</span>
+                        <span>2567人学习</span>
+                    </div>
+                </div>
+            </div>
+            <div class="course-item">
+                <div class="course-img">课程</div>
+                <div class="course-content">
+                    <div class="course-title">壳牌劲霸产品特性与应用</div>
+                    <div class="course-desc">深入了解壳牌劲霸系列产品的性能特点和应用场景</div>
+                    <div class="course-meta">
+                        <span>8课时</span>
+                        <span>1892人学习</span>
+                    </div>
+                </div>
+            </div>
+            <div class="course-item">
+                <div class="course-img">课程</div>
+                <div class="course-content">
+                    <div class="course-title">车辆燃油经济性优化</div>
+                    <div class="course-desc">通过正确保养和使用润滑油提升车辆燃油经济性</div>
+                    <div class="course-meta">
+                        <span>6课时</span>
+                        <span>1345人学习</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 我的页面 -->
+    <div class="page" id="my-page">
+        <div class="my-header">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div>
+                    <div class="user-name">张师傅</div>
+                    <div class="user-id">ID: shell_user_001</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="my-stats">
+            <div class="stat-item">
+                <div class="stat-value">356</div>
+                <div class="stat-label">积分</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">12</div>
+                <div class="stat-label">订单</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">3</div>
+                <div class="stat-label">优惠券</div>
+            </div>
+        </div>
+
+        <div class="my-menu">
+            <div class="menu-item">
+                <div class="menu-icon"><i class="fas fa-shopping-bag"></i></div>
+                <div class="menu-text">我的订单</div>
+                <div class="menu-arrow"><i class="fas fa-chevron-right"></i></div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon"><i class="fas fa-gift"></i></div>
+                <div class="menu-text">我的优惠券</div>
+                <div class="menu-arrow"><i class="fas fa-chevron-right"></i></div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon"><i class="fas fa-star"></i></div>
+                <div class="menu-text">我的收藏</div>
+                <div class="menu-arrow"><i class="fas fa-chevron-right"></i></div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon"><i class="fas fa-history"></i></div>
+                <div class="menu-text">浏览记录</div>
+                <div class="menu-arrow"><i class="fas fa-chevron-right"></i></div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon"><i class="fas fa-cog"></i></div>
+                <div class="menu-text">设置</div>
+                <div class="menu-arrow"><i class="fas fa-chevron-right"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <div class="tab-bar">
+        <a href="#" class="tab-item active" data-page="home">
+            <i class="fas fa-home tab-icon"></i>
+            <span class="tab-text">首页</span>
+        </a>
+        <a href="#" class="tab-item" data-page="shop">
+            <i class="fas fa-store tab-icon"></i>
+            <span class="tab-text">商城</span>
+        </a>
+        <a href="#" class="tab-item" data-page="live">
+            <i class="fas fa-video tab-icon"></i>
+            <span class="tab-text">直播</span>
+        </a>
+        <a href="#" class="tab-item" data-page="course">
+            <i class="fas fa-book tab-icon"></i>
+            <span class="tab-text">课程</span>
+        </a>
+        <a href="#" class="tab-item" data-page="my">
+            <i class="fas fa-user tab-icon"></i>
+            <span class="tab-text">我的</span>
+        </a>
+    </div>
+
+    <script>
+        // 页面切换功能
+        document.querySelectorAll('.tab-item').forEach(tab => {
+            tab.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                // 获取目标页面
+                const targetPage = this.getAttribute('data-page');
+
+                // 更新激活的标签页
+                document.querySelectorAll('.tab-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                this.classList.add('active');
+
+                // 隐藏所有页面
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+
+                // 显示目标页面
+                document.getElementById(`${targetPage}-page`).classList.add('active');
+
+                // 更新页面标题
+                const pageTitles = {
+                    'home': '壳牌重载系列',
+                    'shop': '下单商城',
+                    'live': '壳牌直播间',
+                    'course': '课程中心',
+                    'my': '个人中心'
+                };
+                document.getElementById('page-title').textContent = pageTitles[targetPage];
+            });
+        });
+
+        // 添加购物车点击事件
+        document.querySelector('.cart-btn').addEventListener('click', function () {
+            alert('购物车功能开发中...');
+        });
+
+        // 添加立即参与按钮点击事件
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const buttonText = this.textContent.trim();
+                if (buttonText === '立即参与') {
+                    alert('活动参与功能开发中...');
+                } else if (buttonText.includes('点击进入')) {
+                    alert('换油车专区功能开发中...');
+                }
+            });
+        });
+
+        // 添加菜单项点击事件
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function () {
+                const menuText = this.querySelector('.menu-text').textContent;
+                alert(`${menuText}功能开发中...`);
+            });
+        });
+
+        // 添加产品点击事件
+        document.querySelectorAll('.product-card').forEach(product => {
+            product.addEventListener('click', function () {
+                const productName = this.querySelector('.product-name').textContent;
+                alert(`即将查看${productName}的详细信息`);
+            });
+        });
+
+        // 添加直播卡片点击事件
+        document.querySelectorAll('.live-card').forEach(card => {
+            card.addEventListener('click', function () {
+                const liveTitle = this.querySelector('.live-title').textContent;
+                alert(`即将进入直播间：${liveTitle}`);
+            });
+        });
+
+        // 添加课程点击事件
+        document.querySelectorAll('.course-item').forEach(course => {
+            course.addEventListener('click', function () {
+                const courseTitle = this.querySelector('.course-title').textContent;
+                alert(`即将学习课程：${courseTitle}`);
+            });
+        });
+    </script>
+</body>
+
+</html>
